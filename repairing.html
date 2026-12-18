@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TECHNOVA | Premium Device Repair</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --orange: #ff6b27;
+    --dark: #080a0f;
+    --card: #121722;
+    --white: #ffffff;
+    --muted: #a4aab5;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,10,15,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #252a35;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #d3d5db;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.btn {
+    background: var(--orange);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 9px;
+    font-weight: 700;
+    display: inline-block;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #ff6b2760;
+}
+
+.hero {
+    min-height: 690px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,rgba(8,10,15,.98),rgba(8,10,15,.75),rgba(8,10,15,.25)),
+    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+    animation: appear 1.2s ease;
+}
+
+.tag {
+    color: var(--orange);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(43px,7vw,78px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: #c0c5ce;
+    margin: 25px 0 32px;
+    line-height: 1.8;
+    max-width: 560px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.outline-btn {
+    padding: 14px 24px;
+    border: 1px solid #ffffff60;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.outline-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: #111722;
+    padding: 35px 7%;
+    gap: 20px;
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: 32px;
+    color: var(--orange);
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+section {
+    padding: 90px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title .tag {
+    margin-bottom: 13px;
+}
+
+.section-title h2 {
+    font-size: clamp(30px,5vw,44px);
+    font-weight: 900;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid #252c39;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--orange);
+    box-shadow: 0 12px 40px #0008;
+}
+
+.service-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.service-info {
+    padding: 22px;
+}
+
+.service-info h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.service-info p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.service-info button {
+    background: transparent;
+    color: var(--orange);
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+.booking-section {
+    background: linear-gradient(140deg,#111722,#080a0f);
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.booking-text h2 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.booking-text h2 span {
+    color: var(--orange);
+}
+
+.booking-text p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.booking-features {
+    margin-top: 30px;
+    line-height: 3;
+    color: #ddd;
+}
+
+.booking-form {
+    background: #151b27;
+    padding: 35px;
+    border: 1px solid #30394a;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #0005;
+}
+
+.booking-form h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #d0d3db;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #0b1019;
+    border: 1px solid #30394a;
+    border-radius: 8px;
+    padding: 14px;
+    color: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+}
+
+.form-group select option {
+    background: #111722;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    padding: 16px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #e95717;
+}
+
+.video-section {
+    background: #10151f;
+}
+
+.video-container {
+    max-width: 950px;
+    margin: auto;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #30394a;
+    box-shadow: 0 15px 60px #0008;
+}
+
+.video-container iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+    border: none;
+}
+
+.video-caption {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.why-card {
+    padding: 30px;
+    border-radius: 15px;
+    background: var(--card);
+    border: 1px solid #252c39;
+    transition: .3s;
+}
+
+.why-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-6px);
+}
+
+.why-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.experience {
+    background:
+    linear-gradient(#080a0fe8,#080a0fe8),
+    url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600')
+    center/cover;
+    text-align: center;
+}
+
+.experience h2 {
+    font-size: clamp(32px,5vw,52px);
+}
+
+.experience h2 span {
+    color: var(--orange);
+}
+
+.experience p {
+    max-width: 700px;
+    margin: 20px auto 30px;
+    line-height: 1.8;
+    color: #c0c5ce;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.review {
+    padding: 27px;
+    background: var(--card);
+    border: 1px solid #252c39;
+    border-radius: 14px;
+}
+
+.stars {
+    color: #ffb52b;
+    margin-bottom: 17px;
+}
+
+.review p {
+    color: #c4c9d2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.review h4 {
+    margin-top: 20px;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    background: var(--card);
+    border: 1px solid #30394a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 13px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+details p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.contact {
+    background: #111722;
+    text-align: center;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+    line-height: 1.8;
+}
+
+.footer {
+    padding: 45px 7%;
+    text-align: center;
+    border-top: 1px solid #252c39;
+}
+
+.footer .logo {
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+/* BOOKING POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #151b27;
+    border: 1px solid var(--orange);
+    border-radius: 18px;
+    padding: 35px;
+    width: 100%;
+    max-width: 470px;
+    text-align: center;
+    animation: popup .4s ease;
+}
+
+.success-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.modal-content h2 {
+    color: var(--orange);
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #c5cbd4;
+    font-size: 13px;
+    line-height: 2;
+    white-space: pre-line;
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    background: var(--orange);
+    color: white;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #20c56b;
+    color: white;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    z-index: 999;
+    box-shadow: 0 5px 25px #20c56b60;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popup {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media(max-width:950px) {
+    .services-grid { grid-template-columns: repeat(2,1fr); }
+    .booking-container { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+    .navbar { padding: 18px 5%; }
+    .nav-links { display: none; }
+    .hero { min-height: 600px; padding: 80px 6%; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    section { padding: 65px 6%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid,.reviews-grid { grid-template-columns: 1fr; }
+    .booking-form { padding: 23px; }
+    .booking-text h2 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+    <div class="logo">TECH<span>NOVA.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book Repair</a>
+        <a href="#experience">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <a href="#booking" class="btn">Book Now ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">PREMIUM TECHNOLOGY CARE</div>
+
+        <h1>
+            Your Device.<br>
+            Our <span>Expertise.</span>
+        </h1>
+
+        <p>
+            From smartphones to MacBooks, iPads and smartwatches,
+            experience world-class repair services with professional
+            technicians, quality parts and exceptional customer care.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#booking" class="btn">Book A Repair →</a>
+            <a href="#services" class="outline-btn">Explore Services</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+    <div class="stat">
+        <h2>10K+</h2>
+        <p>Devices Serviced*</p>
+    </div>
+
+    <div class="stat">
+        <h2>98%</h2>
+        <p>Customer Satisfaction*</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Online Booking</p>
+    </div>
+
+    <div class="stat">
+        <h2>100%</h2>
+        <p>Customer Focus</p>
+    </div>
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+    <div class="section-title">
+        <div class="tag">WHAT WE REPAIR</div>
+        <h2>Our Premium Services</h2>
+        <p>Complete technology repair solutions under one roof.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700">
+            <div class="service-info">
+                <h3>📱 Mobile Repair</h3>
+                <p>Display, battery, charging port, camera and software services.</p>
+                <button onclick="selectService('Mobile Phone')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700">
+            <div class="service-info">
+                <h3>💻 Laptop Repair</h3>
+                <p>Hardware, keyboard, display, battery and performance repairs.</p>
+                <button onclick="selectService('Laptop')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=700">
+            <div class="service-info">
+                <h3>📲 iPad Repair</h3>
+                <p>Tablet display, charging, battery and software solutions.</p>
+                <button onclick="selectService('iPad / Tablet')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700">
+            <div class="service-info">
+                <h3>🍎 MacBook Repair</h3>
+                <p>MacBook diagnostics, keyboard, display and hardware support.</p>
+                <button onclick="selectService('MacBook')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700">
+            <div class="service-info">
+                <h3>⌚ Smartwatch Repair</h3>
+                <p>Watch screen, battery and connectivity troubleshooting.</p>
+                <button onclick="selectService('Smartwatch')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700">
+            <div class="service-info">
+                <h3>🖥️ iMac Repair</h3>
+                <p>Desktop diagnostics, display and component repair services.</p>
+                <button onclick="selectService('iMac / Desktop')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700">
+            <div class="service-info">
+                <h3>🔧 Software Support</h3>
+                <p>Operating system installation, updates and troubleshooting.</p>
+                <button onclick="selectService('Software Support')">Book Service →</button>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=700">
+            <div class="service-info">
+                <h3>⚡ Other Devices</h3>
+                <p>Accessories, electronic devices and other technical support.</p>
+                <button onclick="selectService('Other Device')">Book Service →</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking-section" id="booking">
+
+    <div class="booking-container">
+
+        <div class="booking-text">
+
+            <div class="tag">ONLINE APPOINTMENT</div>
+
+            <h2>Book Your Repair<br><span>In Minutes.</span></h2>
+
+            <p>
+                Skip the waiting line. Schedule your repair appointment
+                online and let our team take care of your device.
+            </p>
+
+            <div class="booking-features">
+                ✓ Easy online appointment<br>
+                ✓ Multiple device categories<br>
+                ✓ Repair issue selection<br>
+                ✓ Appointment confirmation popup<br>
+                ✓ Direct WhatsApp contact
+            </div>
+
+        </div>
+
+        <form class="booking-form" id="repairForm">
+
+            <h3>Repair Booking</h3>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="phone" placeholder="Enter phone number"
+                pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label>Device Category *</label>
+                <select id="device" required>
+                    <option value="">Select Device</option>
+                    <option>Mobile Phone</option>
+                    <option>Laptop</option>
+                    <option>MacBook</option>
+                    <option>iPad / Tablet</option>
+                    <option>Smartwatch</option>
+                    <option>iMac / Desktop</option>
+                    <option>Software Support</option>
+                    <option>Other Device</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Device Brand / Model</label>
+                <input type="text" id="model"
+                placeholder="Example: iPhone 16 Pro">
+            </div>
+
+            <div class="form-group">
+                <label>Repair Issue *</label>
+                <select id="issue" required>
+                    <option value="">Choose Problem</option>
+                    <option>Screen / Display Damage</option>
+                    <option>Battery Problem</option>
+                    <option>Charging Problem</option>
+                    <option>Camera Problem</option>
+                    <option>Software Problem</option>
+                    <option>Water Damage</option>
+                    <option>Keyboard Problem</option>
+                    <option>Other Problem</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Appointment Date *</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Time *</label>
+                <select id="time" required>
+                    <option value="">Select Time</option>
+                    <option>10 AM - 12 PM</option>
+                    <option>12 PM - 2 PM</option>
+                    <option>2 PM - 4 PM</option>
+                    <option>4 PM - 6 PM</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Details</label>
+                <textarea id="message" rows="3"
+                placeholder="Tell us more about your device..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                CONFIRM MY BOOKING →
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<!-- REPAIR VIDEO -->
+
+<section class="video-section">
+
+    <div class="section-title">
+        <div class="tag">BEHIND THE REPAIR</div>
+        <h2>See How We Work</h2>
+        <p>Discover professional device repair and diagnostic processes.</p>
+    </div>
+
+    <div class="video-container">
+
+        <!-- Replace this YouTube video ID with your preferred repair video -->
+
+        <iframe
+        src="https://www.youtube.com/embed/8mZ5R9d5Q2A"
+        title="Device Repair Demonstration"
+        allowfullscreen>
+        </iframe>
+
+    </div>
+
+    <p class="video-caption">
+        Professional diagnostics. Careful repairs. Quality service.
+    </p>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section>
+
+    <div class="section-title">
+        <div class="tag">THE TECHNOVA DIFFERENCE</div>
+        <h2>Why Choose Us?</h2>
+        <p>We believe every device deserves expert attention.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">🧑‍🔧</div>
+            <h3>Expert Technicians</h3>
+            <p>Experienced professionals trained to diagnose and repair a wide range of devices.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🛡️</div>
+            <h3>Quality Assurance</h3>
+            <p>Careful testing and quality checks before returning repaired devices.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Fast Service</h3>
+            <p>Efficient repair processes and clear appointment scheduling.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">💎</div>
+            <h3>Premium Experience</h3>
+            <p>A professional and transparent customer service experience.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">💰</div>
+            <h3>Transparent Pricing</h3>
+            <p>Repair estimates explained before work begins.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🤝</div>
+            <h3>Customer Support</h3>
+            <p>Helpful communication throughout your repair journey.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMER EXPERIENCE -->
+
+<section class="experience" id="experience">
+
+    <div class="tag">OUR PROMISE</div>
+
+    <h2>More Than Repair.<br><span>It's an Experience.</span></h2>
+
+    <p>
+        Your technology is an important part of your life.
+        That's why we focus on professional service, transparent
+        communication and careful attention to every device.
+        Experience technology care designed around you.
+    </p>
+
+    <a href="#booking" class="btn">Experience TECHNOVA →</a>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section>
+
+    <div class="section-title">
+        <div class="tag">CUSTOMER STORIES</div>
+        <h2>What Customers Say</h2>
+        <p>Customer feedback section – replace these sample reviews with real feedback.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"The booking experience was simple and the service process was professional."</p>
+            <h4>Customer Review 01</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Excellent communication and helpful support throughout the repair."</p>
+            <h4>Customer Review 02</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"A clean and professional experience. I would recommend their service."</p>
+            <h4>Customer Review 03</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section>
+
+    <div class="section-title">
+        <div class="tag">NEED HELP?</div>
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-container">
+
+        <details>
+            <summary>Which devices do you repair?</summary>
+            <p>We accept booking requests for smartphones, laptops, MacBooks, iPads, iMacs, smartwatches and other electronic devices.</p>
+        </details>
+
+        <details>
+            <summary>How can I book a repair?</summary>
+            <p>Complete the online booking form and submit your preferred appointment details.</p>
+        </details>
+
+        <details>
+            <summary>How much does a repair cost?</summary>
+            <p>Costs depend on the device, model and issue. A technician should inspect the device and provide an estimate.</p>
+        </details>
+
+        <details>
+            <summary>Can I contact customer support?</summary>
+            <p>Yes. Use the WhatsApp contact button or the contact details provided by the business.</p>
+        </details>
+
+        <details>
+            <summary>Do you provide a repair warranty?</summary>
+            <p>Warranty availability and terms depend on the repair and replacement parts. Confirm the applicable terms before booking.</p>
+        </details>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="tag">GET IN TOUCH</div>
+
+    <h2>Let's Fix It Together.</h2>
+
+    <p>
+        Have a question about your device?<br>
+        Our team is ready to help.
+    </p>
+
+    <!-- Replace with your real WhatsApp number -->
+
+    <a href="https://wa.me/91XXXXXXXXXX"
+    class="btn" target="_blank">
+        Chat With Us on WhatsApp →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="logo">TECH<span>NOVA.</span></div>
+
+    <p>Premium Technology Repair & Device Care</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p>© 2026 TECHNOVA. All Rights Reserved.</p>
+    <p>Designed for a better technology experience.</p>
+
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+
+<a href="https://wa.me/91XXXXXXXXXX"
+class="whatsapp" target="_blank" title="WhatsApp">
+    ☎
+</a>
+
+<!-- BOOKING CONFIRMATION POPUP -->
+
+<div class="modal" id="successModal">
+
+    <div class="modal-content">
+
+        <div class="success-icon">✅</div>
+
+        <h2>Booking Submitted!</h2>
+
+        <p id="confirmationDetails"></p>
+
+        <button onclick="closeModal()">GOT IT</button>
+
+    </div>
+
+</div>
+
+<script>
+
+// Set minimum appointment date to today
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+
+// Select service automatically
+
+function selectService(service) {
+
+    document.getElementById("device").value = service;
+
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// Booking submission
+
+document.getElementById("repairForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const device = document.getElementById("device").value;
+    const model = document.getElementById("model").value;
+    const issue = document.getElementById("issue").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const message = document.getElementById("message").value;
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return;
+    }
+
+    const bookingID = "TN" + Date.now().toString().slice(-8);
+
+    const details =
+    "Hello " + name + "!\n\n" +
+    "Your booking request has been submitted successfully.\n\n" +
+    "Booking ID: " + bookingID + "\n" +
+    "Device: " + device + "\n" +
+    "Model: " + (model || "Not specified") + "\n" +
+    "Issue: " + issue + "\n" +
+    "Date: " + date + "\n" +
+    "Time: " + time + "\n\n" +
+    "Our team will contact you to confirm your appointment.";
+
+    document.getElementById("confirmationDetails").textContent = details;
+
+    document.getElementById("successModal").style.display = "flex";
+
+    // Save a demo copy in the browser
+
+    const booking = {
+        bookingID,
+        name,
+        phone,
+        email,
+        device,
+        model,
+        issue,
+        date,
+        time,
+        message
+    };
+
+    const bookings = JSON.parse(
+        localStorage.getItem("technovaBookings") || "[]"
+    );
+
+    bookings.push(booking);
+
+    localStorage.setItem(
+        "technovaBookings",
+        JSON.stringify(bookings)
+    );
+
+});
+
+
+// Close confirmation popup
+
+function closeModal() {
+
+    document.getElementById("successModal").style.display = "none";
+
+    document.getElementById("repairForm").reset();
+
+}
+
+</script>
+
+</body>
+</html>
